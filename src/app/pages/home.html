@@ -1,0 +1,29 @@
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-image" src="/images/bran.webp" width="1920" height="1440" alt="Середньовічний замок Бран на скелі" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="container hero-content">
+    <p class="eyebrow light">Румунія · Трансильванія</p>
+    <h1 id="hero-title">Ближче до казки.<br><em>Ближче, ніж здається.</em></h1>
+    <p class="hero-copy">Відкрийте Трансильванію: замки серед гір, середньовічні міста та історії, які хочеться привезти додому.</p>
+    <a class="button button-light" routerLink="/tours">Переглянути тури <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="container hero-bottom"><span>Подорожі з України до Трансильванії</span><a href="#about">Знайомство з краєм ↓</a></div>
+</section>
+
+<section id="about" class="section container intro">
+  <div><p class="eyebrow">Край, який дивує</p><h2>Тут у кожної дороги<br>є своя <em>історія.</em></h2></div>
+  <div class="intro-copy"><p>Трансильванія запрошує змінити звичний ритм. Пройтися брукованими вулицями, підняти погляд на замкові вежі та зупинитися заради краєвиду.</p><p>Ми знайомимо вас із місцями, заради яких хочеться вирушити в дорогу. Обирайте, що вам ближче: історії старих міст, замки чи прогулянки серед мальовничих пейзажів.</p><a class="text-link" routerLink="/gallery">Побачити Трансильванію ↗</a></div>
+</section>
+
+<section class="section places-section" aria-labelledby="places-title">
+  <div class="container"><div class="section-heading"><div><p class="eyebrow">Ваше майбутнє «вау»</p><h2 id="places-title">Місця, що <em>залишаються з вами.</em></h2></div><span class="section-note">Три причини закохатися в цей край</span></div>
+    <div class="places-grid">@for (place of places; track place.id) {
+      <article class="place-card"><a routerLink="/gallery" class="place-image-link" [attr.aria-label]="'Світлина: ' + place.name"><img [src]="place.image" [alt]="place.alt" width="640" height="800" loading="lazy"><span class="image-number">{{ place.number }}</span><span class="image-arrow" aria-hidden="true">↗</span></a><p class="eyebrow card-label">{{ place.label }}</p><h3>{{ place.name }}</h3><p>{{ place.description }}</p></article>
+    }</div>
+  </div>
+</section>
+
+<section class="section container journey"><div class="journey-image"><img src="/images/sighisoara.webp" alt="Сонячна панорама Сігішоари" width="960" height="640" loading="lazy"><span>Місто, в якому хочеться загубитися.</span></div><div class="journey-copy"><p class="eyebrow">Від натхнення — до подорожі</p><h2>Знайдіть свій шлях<br>до <em>Трансильванії.</em></h2><p>Замки, термальний відпочинок, гастрономічні відкриття чи зимові пригоди — знайдіть програму, що відгукується саме вам. Перегляньте подробиці та залиште запит на подорож.</p><a class="button button-dark" routerLink="/tours">До наших турів <span aria-hidden="true">↗</span></a></div></section>
+
+<section class="guides-strip"><div class="container guides-inner"><div><p class="eyebrow">Історії оживають поруч із людьми</p><h2>Знайомтеся з тими,<br>хто відкриє вам цей край.</h2></div><a class="text-link" routerLink="/guides">Наші екскурсоводи ↗</a></div></section>
+<section class="section container closing"><p class="eyebrow">Наступна зупинка — нові враження</p><h2>Ваша подорож<br><em>починається з цікавості.</em></h2><a class="button button-dark" routerLink="/gallery">Надихнутися світлинами <span aria-hidden="true">↗</span></a></section>

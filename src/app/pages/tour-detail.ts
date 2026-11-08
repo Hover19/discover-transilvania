@@ -1,0 +1,9 @@
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { BookingDialog } from '../booking-dialog';
+import { TOUR_PRICE, Tour } from '../tours';
+@Component({ selector: 'app-tour-detail', imports: [RouterLink, BookingDialog], templateUrl: './tour-detail.html' })
+export class TourDetail {
+  readonly tour = inject(ActivatedRoute).snapshot.data['tour'] as Tour;
+  readonly price = TOUR_PRICE;
+}

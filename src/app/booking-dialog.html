@@ -1,0 +1,20 @@
+<dialog #dialog class="booking-dialog" aria-labelledby="booking-heading" aria-describedby="booking-tour" (click)="backdrop($event)" (cancel)="busy() && $event.preventDefault()">
+<div class="booking-top"><p class="eyebrow">Ваша майбутня подорож</p><button type="button" class="dialog-close" aria-label="Закрити форму" [disabled]="busy()" (click)="close()">✕</button></div>
+<h2 id="booking-heading">Замовити тур</h2><p id="booking-tour" class="booking-tour">{{ tour().title }}</p><p class="booking-id">Код туру: {{ tour().id }}</p>
+<p class="booking-notice">Тестова форма: надсилання заявок ще не підключено.</p>
+@if (status() !== 'sent') {
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+<fieldset [disabled]="busy()"><legend class="sr-only">Контактні дані для замовлення</legend>
+<label for="booking-name">Ім’я <span aria-hidden="true">*</span></label><input autofocus id="booking-name" type="text" formControlName="name" autocomplete="given-name" maxlength="100" required [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid" aria-describedby="name-error">
+<p id="name-error" class="field-error">@if (form.controls.name.touched && form.controls.name.invalid) {Вкажіть ім’я: від 2 до 100 символів.}</p>
+<label for="booking-phone">Номер телефону <span aria-hidden="true">*</span></label><input id="booking-phone" type="tel" inputmode="tel" formControlName="phone" autocomplete="tel" maxlength="30" placeholder="+380 …" required [attr.aria-invalid]="form.controls.phone.touched && form.controls.phone.invalid" aria-describedby="phone-error">
+<p id="phone-error" class="field-error">@if (form.controls.phone.touched && form.controls.phone.invalid) {Вкажіть коректний номер: від 9 до 15 цифр.}</p>
+<label for="booking-travelers">Кількість подорожуючих <span aria-hidden="true">*</span></label><input id="booking-travelers" type="number" formControlName="travelers" min="1" max="100" step="1" required [attr.aria-invalid]="form.controls.travelers.touched && form.controls.travelers.invalid" aria-describedby="travelers-error">
+<p id="travelers-error" class="field-error">@if (form.controls.travelers.touched && form.controls.travelers.invalid) {Вкажіть цілу кількість подорожуючих: від 1 до 100.}</p>
+<label for="booking-email">Електронна пошта <span class="optional">необов’язково</span></label><input id="booking-email" type="email" formControlName="email" autocomplete="email" maxlength="254" [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid" aria-describedby="email-error">
+<p id="email-error" class="field-error">@if (form.controls.email.touched && form.controls.email.invalid) {Перевірте адресу електронної пошти.}</p>
+</fieldset><p class="booking-help">* Обов’язкові поля. Заявка — запит на уточнення деталей, а не підтверджене бронювання.</p>
+<button class="button button-dark booking-submit" type="submit" [disabled]="busy()">{{ busy() ? 'Надсилаємо…' : 'Надіслати заявку' }}</button></form>
+}
+<div aria-live="polite" role="status">@if (status() === 'not-configured') {<p class="booking-feedback">Заявку не надіслано: сервіс надсилання ще не підключено. Введені дані залишаються лише у відкритій формі.</p>} @if (status() === 'error') {<p class="booking-feedback">Не вдалося надіслати заявку. Спробуйте ще раз.</p>} @if (status() === 'sent') {<p class="booking-feedback">Дякуємо! Заявку на тур «{{ tour().title }}» надіслано. Ми зв’яжемося з вами для уточнення деталей.</p>}</div>
+</dialog>
