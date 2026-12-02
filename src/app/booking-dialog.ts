@@ -1,3 +1,5 @@
+import { TranslatePipe } from './i18n/translate.pipe';
+import { TranslateService } from './i18n/translate.service';
 import { Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { BookingService } from './booking';
@@ -14,8 +16,10 @@ function nameValidator(control: AbstractControl): ValidationErrors | null {
 function integerValidator(control: AbstractControl): ValidationErrors | null {
   return Number.isInteger(control.value) ? null : { integer: true };
 }
-@Component({ selector: 'app-booking-dialog', imports: [ReactiveFormsModule], templateUrl: './booking-dialog.html' })
+@Component({ selector: 'app-booking-dialog', imports: [TranslatePipe, ReactiveFormsModule], templateUrl: './booking-dialog.html' })
 export class BookingDialog {
+  readonly i18n = inject(TranslateService);
+
   readonly tour = input.required<Tour>();
   readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly booking = inject(BookingService);
@@ -42,7 +46,7 @@ export class BookingDialog {
     const tour = this.tour();
     this.busy.set(true); this.status.set('idle');
     try {
-      const result = await this.booking.submit({ tourId: tour.id, tourSlug: tour.slug, tourTitle: tour.title, name: value.name.trim(), phone: value.phone.trim(), travelers: value.travelers!, ...(value.email.trim() ? { email: value.email.trim() } : {}) });
+      const result = await this.booking.submit({ tourId: tour.id, tourSlug: tour.slug, tourTitle: this.i18n.t(tour.title, {}, 'ua'), name: value.name.trim(), phone: value.phone.trim(), travelers: value.travelers!, ...(value.email.trim() ? { email: value.email.trim() } : {}) });
       this.status.set(result);
     } catch { this.status.set('error'); }
     finally { this.busy.set(false); }

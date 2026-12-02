@@ -1,620 +1,620 @@
 export interface TourEntry { time: string; title: string; description: string; }
 export interface Tour { id: string; slug: string; title: string; category: string; duration: string; dates: string; image: string; alt: string; summary: string; intro: string; facts: string[][]; highlights: string[]; days: { title: string; entries: TourEntry[] }[]; included: string[]; notes: string[]; }
-export const TOUR_PRICE = 'ТУТ МАЄ БУТИ ЦІНА';
+export const TOUR_PRICE = "text.price_to_be_added";
 export const tours: Tour[] = [
   {
     "id": "DT-001",
     "slug": "zamky-transylvanii-therme",
-    "title": "Замки Трансильванії та Therme Bucharest",
-    "category": "Замки та SPA",
-    "duration": "2 дні + дорога · 1 ніч",
-    "dates": "Дати виїзду уточнюються",
+    "title": "text.transylvania_s_castles_and_therme_bucharest",
+    "category": "text.castles_and_spa",
+    "duration": "text.2_days_travel_1_night",
+    "dates": "text.departure_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-07-full.webp",
-    "alt": "Палац із вежами на тлі хмарного неба",
-    "summary": "Бран, Брашов, Кантакузіно та Пелеш — подорож історіями Румунії з відпочинком у Therme Bucharest.",
-    "intro": "Насичені вихідні для тих, хто хоче поєднати знайомство із замками, прогулянку Брашовом і термальний відпочинок. Виїзд із Могилева-Подільського у п’ятницю ввечері, повернення — у понеділок вранці.",
+    "alt": "text.palace_with_towers_beneath_a_cloudy_sky",
+    "summary": "text.bran_bra_ov_cantacuzino_and_pele_explore",
+    "intro": "text.an_activity_packed_weekend_combining_castles_a",
     "facts": [
       [
-        "Виїзд",
-        "Могилів-Подільський"
+        "text.departure",
+        "text.mohyliv_podilskyi"
       ],
       [
-        "Проживання",
-        "1 ніч у готелі CROCUS"
+        "text.accommodation",
+        "text.1_night_at_hotel_crocus"
       ],
       [
-        "Формат",
-        "Групова подорож"
+        "text.format",
+        "text.group_tour"
       ]
     ],
     "highlights": [
-      "Замок Бран і вільний час",
-      "Оглядова екскурсія Брашовом",
-      "Замки Кантакузіно та Пелеш",
-      "Басейни, сауни й зони релаксу Therme Bucharest"
+      "text.bran_castle_and_free_time",
+      "text.guided_sightseeing_tour_of_bra_ov",
+      "text.cantacuzino_and_pele_castles",
+      "text.pools_saunas_and_relaxation_areas_at_therme"
     ],
     "days": [
       {
-        "title": "Дорога · П’ятниця — субота",
+        "title": "text.outward_journey_friday_saturday",
         "entries": [
           {
             "time": "22:00",
-            "title": "Виїзд із Могилева-Подільського",
-            "description": "Вирушаємо у п’ятницю ввечері."
+            "title": "text.departure_from_mohyliv_podilskyi",
+            "description": "text.we_set_off_on_friday_evening"
           },
           {
             "time": "00:00–02:00",
-            "title": "Проходження кордону",
-            "description": "Орієнтовний час."
+            "title": "text.border_crossing",
+            "description": "text.approximate_time"
           },
           {
             "time": "02:00–08:00",
-            "title": "Переїзд територією Румунії",
-            "description": "Дорога до першої зупинки."
+            "title": "text.travel_through_romania",
+            "description": "text.journey_to_our_first_stop"
           }
         ]
       },
       {
-        "title": "День 1 · Субота: Бран і Брашов",
+        "title": "text.day_1_saturday_bran_and_bra_ov",
         "entries": [
           {
             "time": "10:00",
-            "title": "Замок Бран",
-            "description": "Екскурсія та вільний час."
+            "title": "text.bran_castle",
+            "description": "text.guided_tour_and_free_time"
           },
           {
             "time": "16:00",
-            "title": "Оглядова екскурсія Брашовом",
-            "description": "Знайомство з містом."
+            "title": "text.guided_sightseeing_tour_of_bra_ov",
+            "description": "text.an_introduction_to_the_town"
           },
           {
             "time": "18:00",
-            "title": "Поселення в CROCUS",
-            "description": "Вільний час, вечеря та ніч у готелі."
+            "title": "text.check_in_at_crocus",
+            "description": "text.free_time_dinner_and_an_overnight_stay"
           }
         ]
       },
       {
-        "title": "День 2 · Неділя: замки та термальний відпочинок",
+        "title": "text.day_2_sunday_castles_and_thermal_relaxation",
         "entries": [
           {
             "time": "08:00–09:00",
-            "title": "Сніданок у готелі",
-            "description": "Підготовка до нового дня."
+            "title": "text.breakfast_at_the_hotel",
+            "description": "text.get_ready_for_a_new_day"
           },
           {
             "time": "09:00",
-            "title": "Виїзд із готелю",
-            "description": "Продовжуємо маршрут."
+            "title": "text.departure_from_the_hotel",
+            "description": "text.we_continue_our_itinerary"
           },
           {
             "time": "10:00",
-            "title": "Замок Кантакузіно",
-            "description": "Екскурсія до замку, пов’язаного зі зйомками серіалу Wednesday."
+            "title": "text.cantacuzino_castle",
+            "description": "text.a_tour_of_the_castle_associated_with"
           },
           {
             "time": "12:00",
-            "title": "Замок Пелеш",
-            "description": "Знайомство з королівською резиденцією Кароля I."
+            "title": "text.pele_castle",
+            "description": "text.discover_king_carol_i_s_royal_residence"
           },
           {
             "time": "16:00",
             "title": "Therme Bucharest",
-            "description": "Басейни, сауни та зони релаксу."
+            "description": "text.pools_saunas_and_relaxation_areas"
           },
           {
             "time": "19:00",
-            "title": "Виїзд в Україну",
-            "description": "Нічний переїзд."
+            "title": "text.departure_for_ukraine",
+            "description": "text.overnight_journey"
           }
         ]
       },
       {
-        "title": "Повернення · Понеділок",
+        "title": "text.return_journey_monday",
         "entries": [
           {
             "time": "02:00–04:00",
-            "title": "Проходження кордону",
-            "description": "Орієнтовний час."
+            "title": "text.border_crossing",
+            "description": "text.approximate_time"
           },
           {
             "time": "06:00",
-            "title": "Прибуття до Могилева-Подільського",
-            "description": "Час повернення залежить від дороги та кордону."
+            "title": "text.arrival_in_mohyliv_podilskyi",
+            "description": "text.arrival_time_depends_on_road_conditions_and"
           }
         ]
       }
     ],
     "included": [],
     "notes": [
-      "Часові позначки орієнтовні. Програма та послідовність відвідування об’єктів можуть змінюватися залежно від дорожньої ситуації, проходження кордону, графіків роботи та організаційних обставин.",
-      "Склад вартості, харчування, вхідні квитки та умови проживання уточнюються під час замовлення."
+      "text.all_times_are_approximate_the_itinerary_and",
+      "text.please_confirm_what_the_price_includes_meals"
     ]
   },
   {
     "id": "DT-002",
     "slug": "mistychna-transylvaniia-vip",
-    "title": "Містична Трансильванія",
-    "category": "Авторський VIP-тур",
-    "duration": "Індивідуальна тривалість",
-    "dates": "Дати за домовленістю",
+    "title": "text.mystical_transylvania",
+    "category": "text.bespoke_vip_tour",
+    "duration": "text.tailored_duration",
+    "dates": "text.dates_by_arrangement",
     "image": "/images/gallery/optimized/photo-24-full.webp",
-    "alt": "Мандрівниця біля стін і вежі замку",
-    "summary": "Ваша компанія, ваш ритм та особиста програма подорожі з Аліною Дончевською.",
-    "intro": "Авторська подорож для невеликого кола друзів, спільноти чи колективу. Аліна Дончевська створює програму під інтереси вашої компанії: з урахуванням побажань, бажаного темпу та формату відпочинку.",
+    "alt": "text.traveller_beside_castle_walls_and_a_tower_af3ba1",
+    "summary": "text.your_group_your_pace_and_a_personalised",
+    "intro": "text.a_bespoke_journey_for_a_small_circle",
     "facts": [
       [
-        "Авторка",
-        "Аліна Дончевська"
+        "text.tour_creator",
+        "text.alina_donchevska"
       ],
       [
-        "Формат",
-        "Приватна компанія"
+        "text.format",
+        "text.private_group"
       ],
       [
-        "Маршрут",
-        "За вашими побажаннями"
+        "text.route",
+        "text.tailored_to_your_preferences"
       ]
     ],
     "highlights": [
-      "Для друзів і невеликих компаній",
-      "Для жіночих клубів та спільнот",
-      "Для колективів і однодумців",
-      "Індивідуальний темп, атмосфера та програма"
+      "text.for_friends_and_small_groups",
+      "text.for_women_s_clubs_and_communities",
+      "text.for_teams_and_like_minded_travellers",
+      "text.a_personalised_pace_atmosphere_and_itinerary"
     ],
     "days": [
       {
-        "title": "Як створюється ваша подорож",
+        "title": "text.how_we_create_your_journey",
         "entries": [
           {
             "time": "01",
-            "title": "Знайомство з вашою компанією",
-            "description": "Обговорюємо інтереси, побажання, склад групи та бажані дати."
+            "title": "text.getting_to_know_your_group",
+            "description": "text.we_discuss_your_interests_preferences_group_size"
           },
           {
             "time": "02",
-            "title": "Авторський маршрут",
-            "description": "Формуємо програму, яка поєднує цікаві вам місця та комфортний ритм."
+            "title": "text.a_bespoke_itinerary",
+            "description": "text.we_design_an_itinerary_combining_the_places"
           },
           {
             "time": "03",
-            "title": "Узгодження деталей",
-            "description": "Погоджуємо тривалість, транспорт, проживання та умови подорожі."
+            "title": "text.agreeing_the_details",
+            "description": "text.we_confirm_the_duration_transport_accommodation_and"
           }
         ]
       }
     ],
     "included": [],
     "notes": [
-      "Це індивідуальна програма: готовий щоденний розклад та остаточний маршрут формуються після обговорення побажань компанії.",
-      "Вартість, доступні дати та склад послуг визначаються індивідуально."
+      "text.this_is_a_tailored_programme_the_daily",
+      "text.the_price_available_dates_and_included_services"
     ]
   },
   {
     "id": "DT-003",
     "slug": "rizdvo-v-brashovi",
-    "title": "Зимова Трансильванія: Різдво в Брашові",
-    "category": "Різдвяна подорож",
-    "duration": "Тривалість уточнюється",
-    "dates": "Зимові дати уточнюються",
+    "title": "text.winter_transylvania_christmas_in_bra_ov",
+    "category": "text.christmas_getaway",
+    "duration": "text.duration_to_be_confirmed",
+    "dates": "text.winter_dates_to_be_confirmed",
     "image": "/images/brasov.webp",
-    "alt": "Панорама Брашова",
-    "summary": "Святкові вогники, різдвяний ярмарок і прогулянки середньовічним Брашовом з Аліною Дончевською.",
-    "intro": "Запрошуємо відчути зимову атмосферу Брашова: прогулятися старовинними вуличками, зазирнути на різдвяний ярмарок і насолодитися краєвидами Карпат. Програма для тих, кому хочеться святкового настрою та неквапливих відкриттів.",
+    "alt": "text.panorama_of_bra_ov",
+    "summary": "text.festive_lights_a_christmas_market_and_walks",
+    "intro": "text.experience_the_winter_atmosphere_of_bra_ov",
     "facts": [
       [
-        "Авторка",
-        "Аліна Дончевська"
+        "text.tour_creator",
+        "text.alina_donchevska"
       ],
       [
-        "Головна локація",
-        "Брашов"
+        "text.main_destination",
+        "text.bra_ov"
       ],
       [
-        "Сезон",
-        "Зима"
+        "text.season",
+        "text.winter"
       ]
     ],
     "highlights": [
-      "Прогулянки середньовічним Брашовом",
-      "Різдвяний ярмарок, подарунки та смаколики",
-      "Краєвиди зимових Карпат",
-      "Гарячий шоколад, глінтвейн і румунська кухня",
-      "Локації для зимових фотографій"
+      "text.walks_through_medieval_bra_ov",
+      "text.a_christmas_market_with_gifts_festive_lights",
+      "text.winter_views_of_the_carpathians",
+      "text.hot_chocolate_mulled_wine_and_romanian_cuisine",
+      "text.scenic_spots_for_winter_photographs"
     ],
     "days": [
       {
-        "title": "Враження подорожі",
+        "title": "text.highlights_of_your_journey",
         "entries": [
           {
             "time": "",
-            "title": "Старе місто",
-            "description": "Знайомство з вуличками та площами Брашова."
+            "title": "text.old_town",
+            "description": "text.explore_bra_ov_s_streets_and_squares"
           },
           {
             "time": "",
-            "title": "Святковий ярмарок",
-            "description": "Вогники, музика, подарунки та місцеві смаколики."
+            "title": "text.festive_market",
+            "description": "text.lights_music_gifts_and_local_treats"
           },
           {
             "time": "",
-            "title": "Зимові краєвиди",
-            "description": "Час для фотографій і прогулянок."
+            "title": "text.winter_scenery",
+            "description": "text.time_for_photos_and_walks"
           }
         ]
       }
     ],
     "included": [],
     "notes": [
-      "Точні дати, тривалість, щоденна програма, транспорт і проживання уточнюються.",
-      "Відвідування ярмарку залежить від його офіційних дат роботи. Сніговий покрив та погодні умови не гарантовані.",
-      "Фото показує Брашов; зимових світлин цієї програми поки немає."
+      "text.exact_dates_duration_daily_itinerary_transport_and",
+      "text.market_visits_depend_on_the_official_opening",
+      "text.this_photo_shows_bra_ov_winter_photos"
     ]
   },
   {
     "id": "DT-004",
     "slug": "novorichni-sviata-3-v-1",
-    "title": "Казкова Трансильванія: новорічні свята 3 в 1",
-    "category": "Ярмарки · замки · гори",
-    "duration": "Тривалість уточнюється",
-    "dates": "Святкові дати уточнюються",
+    "title": "text.fairytale_transylvania_three_in_one_festive_getaway",
+    "category": "text.markets_castles_mountains",
+    "duration": "text.duration_to_be_confirmed",
+    "dates": "text.festive_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-22-full.webp",
-    "alt": "Мандрівниця на терасі з гірським краєвидом",
-    "summary": "Три настрої однієї мандрівки: європейські різдвяні ярмарки, замки та гірські панорами.",
-    "intro": "Святкова подорож з Аліною Дончевською, у якій поєднуються атмосфера різдвяних ярмарків, історія замків і відпочинок серед гір. Детальний маршрут та дати узгоджуються окремо.",
+    "alt": "text.traveller_on_a_terrace_overlooking_the_mountains",
+    "summary": "text.three_experiences_in_one_journey_european_christmas",
+    "intro": "text.a_festive_journey_with_alina_donchevska_bringing",
     "facts": [
       [
-        "Авторка",
-        "Аліна Дончевська"
+        "text.tour_creator",
+        "text.alina_donchevska"
       ],
       [
-        "Формат",
-        "Святкова подорож"
+        "text.format",
+        "text.festive_getaway"
       ],
       [
-        "Три враження",
-        "Ярмарки, замки, гори"
+        "text.three_experiences",
+        "text.markets_castles_and_mountains"
       ]
     ],
     "highlights": [
-      "Європейські різдвяні ярмарки",
-      "Замки Трансильванії та історична архітектура",
-      "Гірськолижний курорт і оглядові майданчики",
-      "Панорами Карпат та святкова атмосфера"
+      "text.european_christmas_markets",
+      "text.transylvania_s_castles_and_historic_architecture",
+      "text.a_ski_resort_and_scenic_viewpoints",
+      "text.carpathian_panoramas_and_a_festive_atmosphere"
     ],
     "days": [
       {
-        "title": "Три частини подорожі",
+        "title": "text.three_parts_of_your_journey",
         "entries": [
           {
             "time": "01",
-            "title": "Різдвяні ярмарки",
-            "description": "Святкові вогники, місцеві смаколики та прогулянки."
+            "title": "text.christmas_markets",
+            "description": "text.festive_lights_local_treats_and_walks"
           },
           {
             "time": "02",
-            "title": "Замки",
-            "description": "Знайомство з історією та архітектурою регіону."
+            "title": "text.castles",
+            "description": "text.discover_the_region_s_history_and_architecture"
           },
           {
             "time": "03",
-            "title": "Гори",
-            "description": "Гірськолижний курорт, оглядові майданчики та панорами вершин."
+            "title": "text.mountains",
+            "description": "text.a_ski_resort_viewpoints_and_mountain_panoramas"
           }
         ]
       }
     ],
     "included": [],
     "notes": [
-      "Конкретні міста, замки, курорт, дати та розклад ще уточнюються.",
-      "Робота ярмарків, підйомників і доступність зимових активностей залежать від сезону, погоди та графіків об’єктів.",
-      "Фото ілюструє гірські краєвиди; воно не є зимовою світлиною туру."
+      "text.the_specific_towns_castles_resort_dates_and",
+      "text.markets_lifts_and_winter_activities_depend_on",
+      "text.this_photo_illustrates_the_mountain_scenery_it"
     ]
   },
   {
     "id": "DT-005",
     "slug": "spa-weekend-rumuniia",
-    "title": "SPA-вікенд у Румунії",
-    "category": "Therme Bucharest та замки",
-    "duration": "5 днів разом із дорогою",
-    "dates": "Дати виїзду уточнюються",
+    "title": "text.romania_spa_getaway",
+    "category": "text.therme_bucharest_and_castles",
+    "duration": "text.5_days_including_travel",
+    "dates": "text.departure_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-10-full.webp",
-    "alt": "Історичний фасад із дерев’яними галереями",
-    "summary": "Бухарест, термальний релакс, Пелеш, Кантакузіно, Бран і середньовічний Брашов в одній подорожі.",
-    "intro": "Подорож, що поєднує відпочинок у Therme Bucharest зі знайомством із Бухарестом та замками Румунії. За детальним розкладом програма займає п’ять днів із дорогою та включає три екскурсійні дні.",
+    "alt": "text.historic_fa_ade_with_wooden_galleries",
+    "summary": "text.bucharest_thermal_relaxation_pele_cantacuzino_bran_and",
+    "intro": "text.combine_relaxation_at_therme_bucharest_with_visits",
     "facts": [
       [
-        "Повернення",
-        "Могилів-Подільський"
+        "text.return",
+        "text.mohyliv_podilskyi"
       ],
       [
-        "Проживання",
-        "Готелі за програмою"
+        "text.accommodation",
+        "text.hotels_along_the_itinerary"
       ],
       [
-        "Формат",
-        "Екскурсії та SPA-відпочинок"
+        "text.format",
+        "text.sightseeing_and_spa_relaxation"
       ]
     ],
     "highlights": [
-      "Оглядова екскурсія Бухарестом",
-      "Термальні басейни Therme Bucharest",
-      "Королівський Пелеш і Кантакузіно",
-      "Замок Бран та прогулянка Брашовом"
+      "text.guided_sightseeing_tour_of_bucharest",
+      "text.thermal_pools_at_therme_bucharest",
+      "text.royal_pele_and_cantacuzino",
+      "text.bran_castle_and_a_walk_through_bra"
     ],
     "days": [
       {
-        "title": "День 1 · Дорога до Румунії",
+        "title": "text.day_1_journey_to_romania",
         "entries": [
           {
             "time": "20:00",
-            "title": "Виїзд з України",
-            "description": "Місце збору уточнюється під час замовлення."
+            "title": "text.departure_from_ukraine",
+            "description": "text.the_meeting_point_will_be_confirmed_when"
           }
         ]
       },
       {
-        "title": "День 2 · Бухарест і Therme Bucharest",
+        "title": "text.day_2_bucharest_and_therme_bucharest",
         "entries": [
           {
             "time": "10:00",
-            "title": "Прибуття до Бухареста",
-            "description": "Початок знайомства зі столицею."
+            "title": "text.arrival_in_bucharest",
+            "description": "text.our_first_introduction_to_the_capital"
           },
           {
             "time": "11:00",
-            "title": "Оглядова екскурсія",
-            "description": "Архітектура, історія та характер міста."
+            "title": "text.guided_sightseeing_tour",
+            "description": "text.the_city_s_architecture_history_and_character"
           },
           {
             "time": "13:00",
             "title": "Therme Bucharest",
-            "description": "Термальні басейни, тропічна зелень і водні атракціони."
+            "description": "text.thermal_pools_tropical_greenery_and_water_attractions"
           },
           {
             "time": "18:00",
-            "title": "Поселення в готель",
-            "description": "Відпочинок після насиченого дня."
+            "title": "text.hotel_check_in",
+            "description": "text.rest_after_an_eventful_day"
           }
         ]
       },
       {
-        "title": "День 3 · Пелеш і Кантакузіно",
+        "title": "text.day_3_pele_and_cantacuzino",
         "entries": [
           {
             "time": "08:30",
-            "title": "Сніданок у готелі",
-            "description": "Початок дня."
+            "title": "text.breakfast_at_the_hotel",
+            "description": "text.start_of_the_day"
           },
           {
             "time": "09:30",
-            "title": "Виїзд у напрямку Трансильванії",
-            "description": "Переїзд до замків."
+            "title": "text.departure_towards_transylvania",
+            "description": "text.travel_to_the_castles"
           },
           {
             "time": "12:30",
-            "title": "Замок Пелеш",
-            "description": "Королівська резиденція, архітектура та історії."
+            "title": "text.pele_castle",
+            "description": "text.a_royal_residence_architecture_and_stories"
           },
           {
             "time": "16:00",
-            "title": "Замок Кантакузіно",
-            "description": "Знайомство з палацом та гірськими краєвидами."
+            "title": "text.cantacuzino_castle",
+            "description": "text.explore_the_palace_and_mountain_views"
           },
           {
             "time": "18:00",
-            "title": "Поселення в готель",
-            "description": "Вільний вечір для відпочинку."
+            "title": "text.hotel_check_in",
+            "description": "text.a_free_evening_to_relax"
           }
         ]
       },
       {
-        "title": "День 4 · Бран і Брашов",
+        "title": "text.day_4_bran_and_bra_ov",
         "entries": [
           {
             "time": "08:30",
-            "title": "Сніданок у готелі",
-            "description": "Підготовка до екскурсій."
+            "title": "text.breakfast_at_the_hotel",
+            "description": "text.get_ready_for_sightseeing"
           },
           {
             "time": "09:30",
-            "title": "Виїзд до замку Бран",
-            "description": "Переїзд за маршрутом."
+            "title": "text.departure_for_bran_castle",
+            "description": "text.travel_along_the_itinerary"
           },
           {
             "time": "10:30",
-            "title": "Екскурсія замком Бран",
-            "description": "Вежі, коридори, історія та легенди."
+            "title": "text.guided_tour_of_bran_castle",
+            "description": "text.towers_corridors_history_and_legends"
           },
           {
             "time": "14:00",
-            "title": "Оглядова екскурсія Брашовом",
-            "description": "Прогулянка старим містом, фотографії та сувеніри."
+            "title": "text.guided_sightseeing_tour_of_bra_ov",
+            "description": "text.a_walk_through_the_old_town_photos"
           },
           {
             "time": "18:00",
-            "title": "Виїзд в Україну",
-            "description": "Повернення додому."
+            "title": "text.departure_for_ukraine",
+            "description": "text.journey_home"
           }
         ]
       },
       {
-        "title": "День 5 · Повернення",
+        "title": "text.day_5_return_home",
         "entries": [
           {
             "time": "06:00",
-            "title": "Прибуття до Могилева-Подільського",
-            "description": "Орієнтовний час."
+            "title": "text.arrival_in_mohyliv_podilskyi",
+            "description": "text.approximate_time"
           }
         ]
       }
     ],
     "included": [],
     "notes": [
-      "Часові позначки орієнтовні. Програма та послідовність відвідування об’єктів можуть змінюватися залежно від дорожньої ситуації, проходження кордону, графіків роботи та організаційних обставин.",
-      "Назви готелів, склад вартості, вхідні квитки та харчування уточнюються."
+      "text.all_times_are_approximate_the_itinerary_and",
+      "text.hotel_names_included_services_admission_fees_and"
     ]
   },
   {
     "id": "DT-006",
     "slug": "transylvaniia-na-smak",
-    "title": "Трансильванія на смак",
-    "category": "Авторський гастротур",
-    "duration": "2 дні · 4 зупинки",
-    "dates": "Дати виїзду уточнюються",
+    "title": "text.a_taste_of_transylvania",
+    "category": "text.signature_food_tour",
+    "duration": "text.2_days_4_stops",
+    "dates": "text.departure_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-26-full.webp",
-    "alt": "Мандрівниця на замковій галереї",
-    "summary": "Кава, чорба, папанаші, місцеві сири та мітітеї — відкриваємо Румунію через її історію і смаки.",
-    "intro": "Авторська програма Аліни Дончевської поєднує Бран, Брашов, сироварню та Сінаю із замком Пелеш. Кожна зупинка відкриває нову сторінку місцевих гастрономічних традицій.",
+    "alt": "text.traveller_on_a_castle_gallery",
+    "summary": "text.coffee_ciorb_papana_i_local_cheeses_and",
+    "intro": "text.alina_donchevska_s_original_itinerary_brings_together",
     "facts": [
       [
-        "Авторка",
-        "Аліна Дончевська"
+        "text.tour_creator",
+        "text.alina_donchevska"
       ],
       [
-        "Формат",
-        "Гастрономічна подорож"
+        "text.format",
+        "text.culinary_journey"
       ],
       [
-        "Маршрут",
-        "Бран — Брашов — сироварня — Сіная"
+        "text.route",
+        "text.bran_bra_ov_cheese_producer_sinaia"
       ]
     ],
     "highlights": [
-      "Кава в турецькому стилі біля Брана",
-      "Румунська чорба та папанаші у Брашові",
-      "Знайомство з місцевим сироварінням",
-      "Замок Пелеш і мітітеї з гриля"
+      "text.turkish_style_coffee_near_bran",
+      "text.romanian_ciorb_and_papana_i_in_bra",
+      "text.an_introduction_to_local_cheesemaking",
+      "text.pele_castle_and_grilled_mici"
     ],
     "days": [
       {
-        "title": "День 1 · Бран і Брашов",
+        "title": "text.day_1_bran_and_bra_ov",
         "entries": [
           {
-            "time": "Зупинка 1",
-            "title": "Замок Бран: кава з історією",
-            "description": "Знайомимося із замком, а потім дегустуємо каву в турецькому стилі та говоримо про культуру кавування."
+            "time": "text.stop_1",
+            "title": "text.bran_castle_coffee_with_a_story",
+            "description": "text.explore_the_castle_then_taste_turkish_style"
           },
           {
-            "time": "Зупинка 2",
-            "title": "Брашов: чорба та папанаші",
-            "description": "Традиційний суп із кислинкою, сирний десерт зі сметаною та ягідним варенням. Обід і прогулянка старовинними вулицями."
+            "time": "text.stop_2",
+            "title": "text.bra_ov_ciorb_and_papana_i",
+            "description": "text.traditional_sour_soup_and_a_cottage_cheese"
           }
         ]
       },
       {
-        "title": "День 2 · Сироварня та королівський Пелеш",
+        "title": "text.day_2_cheesemaking_and_royal_pele",
         "entries": [
           {
-            "time": "Зупинка 3",
-            "title": "Сироварня: місцеві традиції",
-            "description": "Знайомство з виробником, процесом сироваріння та дегустація кількох сортів сиру. Можливість придбати місцеві продукти."
+            "time": "text.stop_3",
+            "title": "text.cheese_producer_local_traditions",
+            "description": "text.meet_the_producer_learn_about_cheesemaking_and"
           },
           {
-            "time": "Зупинка 4",
-            "title": "Сіная та замок Пелеш",
-            "description": "Архітектура та історія королівської резиденції. Гастрономічний фінал — мітітеї з гриля з гірчицею та хлібом."
+            "time": "text.stop_4",
+            "title": "text.sinaia_and_pele_castle",
+            "description": "text.explore_the_architecture_and_history_of_the"
           }
         ]
       }
     ],
     "included": [],
     "notes": [
-      "Відвідування та дегустація попередньо погоджуються із сироварнею.",
-      "Тривалість дороги, місце виїзду, проживання, склад вартості та оплата дегустацій уточнюються.",
-      "Повідомте організаторці про харчові алергії та обмеження перед погодженням програми."
+      "text.visits_and_tastings_must_be_arranged_with",
+      "text.travel_time_departure_point_accommodation_included_services",
+      "text.please_tell_the_organiser_about_food_allergies"
     ]
   },
   {
     "id": "DT-007",
     "slug": "zymovyi-draiv-2027",
-    "title": "Зимовий драйв: казкова Трансильванія",
-    "category": "Дитячі зимові канікули",
-    "duration": "7 днів",
-    "dates": "4–10 січня 2027 року",
+    "title": "text.winter_adventure_fairytale_transylvania",
+    "category": "text.children_s_winter_holidays",
+    "duration": "text.7_days",
+    "dates": "text.4_10_january_2027",
     "image": "/images/brasov.webp",
-    "alt": "Панорама міста Брашов",
-    "summary": "Зимовий Брашов, замок Бран, аквапарк, снігові розваги, квести та тематичні вечори.",
-    "intro": "Зимова програма для дітей із командними пригодами, подарунками та знайомством із Трансильванією. Сім днів, протягом яких чергуються екскурсії, активний відпочинок і спільні вечірні розваги.",
+    "alt": "text.panorama_of_the_city_of_bra_ov",
+    "summary": "text.winter_bra_ov_bran_castle_a_water",
+    "intro": "text.a_winter_programme_for_children_with_team",
     "facts": [
       [
-        "Дати",
-        "4–10 січня 2027 року"
+        "text.dates",
+        "text.4_10_january_2027"
       ],
       [
-        "Для кого",
-        "Діти · вік уточнюється"
+        "text.who_it_is_for",
+        "text.children_age_range_to_be_confirmed"
       ],
       [
-        "Формат",
-        "Зимова зміна"
+        "text.format",
+        "text.winter_holiday_programme"
       ]
     ],
     "highlights": [
-      "Прогулянки Брашовом і святкові ярмарки",
-      "Підйом канатною дорогою на гору Тимпа",
-      "Замок Бран та його легенди",
-      "Аквапарк Aquatic Paradise",
-      "Тюбінг, санки й підйомник-стрічка",
-      "Тематичні вечірки, квести та челенджі",
-      "Подарунки та сюрпризи протягом зміни"
+      "text.walks_through_bra_ov_and_festive_markets",
+      "text.cable_car_ride_up_mount_t_mpa",
+      "text.bran_castle_and_its_legends",
+      "text.aquatic_paradise_water_park",
+      "text.snow_tubing_sledging_and_a_conveyor_lift",
+      "text.themed_parties_quests_and_challenges",
+      "text.gifts_and_surprises_throughout_the_programme"
     ],
     "days": [
       {
-        "title": "Екскурсії та відкриття",
+        "title": "text.excursions_and_discoveries",
         "entries": [
           {
             "time": "",
-            "title": "Зимовий Брашов",
-            "description": "Прогулянки старовинними вуличками та знайомство зі святковим містом."
+            "title": "text.winter_bra_ov",
+            "description": "text.walk_through_historic_streets_and_discover_the"
           },
           {
             "time": "",
-            "title": "Гора Тимпа",
-            "description": "Підйом Telecabina Tâmpa та панорами Брашова."
+            "title": "text.mount_t_mpa",
+            "description": "text.a_ride_on_telecabina_t_mpa_and"
           },
           {
             "time": "",
-            "title": "Замок Бран",
-            "description": "Знайомство з історією та легендами замку."
+            "title": "text.bran_castle",
+            "description": "text.discover_the_castle_s_history_and_legends"
           }
         ]
       },
       {
-        "title": "Активності та командні пригоди",
+        "title": "text.activities_and_team_adventures",
         "entries": [
           {
             "time": "",
             "title": "Aquatic Paradise",
-            "description": "Водні розваги та відпочинок в аквапарку."
+            "description": "text.water_activities_and_relaxation_at_the_water"
           },
           {
             "time": "",
-            "title": "Зимові розваги",
-            "description": "Тюбінг, санки та підйомник-стрічка."
+            "title": "text.winter_activities",
+            "description": "text.snow_tubing_sledging_and_a_conveyor_lift_c101dc"
           },
           {
             "time": "",
-            "title": "Вечори разом",
-            "description": "Тематичні вечірки, квести, командні завдання та сюрпризи."
+            "title": "text.evenings_together",
+            "description": "text.themed_parties_quests_team_challenges_and_surprises"
           }
         ]
       }
     ],
     "included": [
-      "Трансфер",
-      "Проживання",
-      "Триразове харчування",
-      "Екскурсії зимовим Брашовом",
-      "Командні пригоди та сюрпризи",
-      "Зимова програма розваг"
+      "text.transfers",
+      "text.accommodation",
+      "text.three_meals_a_day",
+      "text.excursions_in_winter_bra_ov",
+      "text.team_adventures_and_surprises",
+      "text.winter_activity_programme"
     ],
     "notes": [
-      "Погодинний розклад на кожен із семи днів уточнюється. Наведені блоки — зміст програми, а не послідовність за днями.",
-      "Умови включення вхідних квитків та окремих атракцій уточнюйте під час замовлення. Додаткові активності за бажанням можуть оплачуватися окремо.",
-      "Мінімальний вік, супровід, проживання, умови трансферу й необхідні документи для дитини погоджуються з організаторкою.",
-      "Робота ярмарків, канатної дороги та зимових активностей залежить від графіків і погоди.",
-      "Фото показує Брашов; зимових світлин цієї програми поки немає."
+      "text.the_hourly_schedule_for_each_of_the",
+      "text.please_confirm_whether_admission_tickets_and_individual",
+      "text.minimum_age_supervision_accommodation_transfer_arrangements_and",
+      "text.markets_the_cable_car_and_winter_activities",
+      "text.this_photo_shows_bra_ov_winter_photos"
     ]
   }
 ];

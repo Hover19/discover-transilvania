@@ -1,0 +1,35 @@
+.guide-profile { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 75px; padding-bottom: 90px; align-items: start; }
+.guide-portrait img { width: 100%; height: auto; }
+.guide-story { padding-top: 20px; }
+.guide-story h1 { font-size: clamp(2.2rem, 3.5vw, 3.5rem); }
+.guide-story .guide-role { color: var(--wine); font-size: 16px; margin-top: 15px; margin-bottom: 28px; }
+.guide-story > p:not(.eyebrow):not(.guide-role) { color: var(--muted); margin-top: 20px; }
+blockquote { font: italic 25px/1.45 Georgia, serif; margin: 30px 0; padding-left: 22px; border-left: 2px solid var(--wine); }
+.guide-certificates { padding-block: 75px 90px; background: #eeeee5; }
+.certificate-heading { max-width: 700px; margin-bottom: 40px; }
+.certificate-heading > p:last-child { color: var(--muted); margin-top: 20px; }
+.certificate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.certificate-card { background: var(--paper); }
+.certificate-preview { width: 100%; border: 0; padding: 18px; background: #e2e4d9; display: block; }
+.certificate-preview img { width: 100%; height: 360px; object-fit: contain; }
+.certificate-preview:hover { background: #d7ddce; }
+.certificate-copy { padding: 25px; }
+.certificate-copy h3 { font-size: 25px; }
+.certificate-copy p { margin-top: 15px; color: var(--muted); font-size: 14px; }
+.certificate-copy .certificate-date { color: var(--ink); }
+.certificate-copy span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+.certificate-dialog { border: 0; padding: 20px; background: var(--paper); color: var(--ink); max-width: min(950px, 96vw); max-height: 94svh; overflow: auto; }
+.certificate-dialog::backdrop { background: #071c16dd; }
+.certificate-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 25px; margin-bottom: 20px; }
+.certificate-toolbar h2 { font-size: 23px; }
+.certificate-toolbar button { flex-shrink: 0; padding: 10px 14px; background: transparent; color: var(--ink); border: 1px solid var(--line); font-size: 14px; }
+.certificate-dialog > img { max-width: 100%; height: auto; margin: auto; }
+@media (max-width: 1000px) { .guide-profile { gap: 35px; } .certificate-grid { gap: 18px; } .certificate-preview img { height: 280px; } }
+@media (max-width: 720px) { .guide-profile { grid-template-columns: 1fr; gap: 30px; padding-bottom: 60px; } .guide-portrait { max-width: 480px; } .guide-story { padding: 0; } .certificate-grid { grid-template-columns: 1fr; gap: 28px; } .guide-certificates { padding-block: 55px; } .certificate-preview img { height: 400px; } .certificate-toolbar { align-items: start; gap: 15px; } .certificate-toolbar h2 { font-size: 20px; } }
+
+.guide-profile-next { padding-top: 90px; }
+.guide-outro { font-weight: 600; margin-bottom: 28px; }
+@media (max-width: 720px) { .guide-profile-next { padding-top: 60px; } }
+
+.guide-back { padding-block: 30px; font-size: 14px; }
+.guide-story > .button { margin-top: 25px; }

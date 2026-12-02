@@ -1,0 +1,4 @@
+<section class="container page-intro"><p class="eyebrow">{{ 'text.bringing_stories_to_life' | translate }}</p><h1>{{ 'text.our_guides' | translate }}</h1><p class="page-description">{{ 'text.meet_our_guides_and_historical_expert_select' | translate }}</p></section>
+<section class="container guide-cards" [attr.aria-label]="'text.our_team' | translate">@for (guide of guides; track guide.slug) {
+<a class="guide-card" [routerLink]="['/guides', guide.slug]"><div class="guide-card-image"><img [src]="guide.image" [alt]="(i18n.t(guide.alt)) | translate" width="960" height="1280" loading="lazy" draggable="false" (contextmenu)="$event.preventDefault()"></div><div class="guide-card-copy"><h2>{{ (guide.name) | translate }}</h2><p class="guide-card-role">{{ (guide.role) | translate }}</p><p>{{ (guide.summary) | translate }}</p><span class="guide-card-link">{{ 'text.get_to_know_me' | translate }}</span></div></a>
+}</section>

@@ -1,0 +1,28 @@
+.transport-overview { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 75px; align-items: center; padding-bottom: 90px; }
+.transport-exterior { display: block; padding: 0; border: 0; background: #e4e7db; width: 100%; }
+.transport-exterior img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; }
+.transport-story h2 { font-size: clamp(2rem, 3.4vw, 3.5rem); }
+.transport-story > p:not(.eyebrow) { margin-top: 24px; color: var(--muted); }
+.transport-story ul { padding-left: 20px; margin-block: 25px; }
+.transport-story li { padding-left: 5px; margin-block: 12px; }
+.transport-story li::marker { color: var(--wine); }
+.transport-story .transport-note { font-size: 14px; padding: 20px; background: #eeeee5; }
+.transport-story .button { margin-top: 28px; }
+.transport-interior { background: #eeeee5; padding-block: 70px 90px; }
+.interior-intro { margin-top: 20px; color: var(--muted); }
+.transport-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 38px; }
+.transport-photo-grid button { display: block; padding: 0; border: 0; background: transparent; }
+.transport-photo-grid img { width: 100%; height: auto; }
+.transport-lightbox { width: min(850px, 94vw); }
+img { -webkit-touch-callout: none; user-select: none; }
+@media (max-width: 1000px) { .transport-overview { gap: 35px; } .transport-photo-grid { gap: 18px; } }
+@media (max-width: 720px) { .transport-overview { grid-template-columns: 1fr; gap: 30px; padding-bottom: 60px; } .transport-exterior { max-width: 480px; } .transport-photo-grid { grid-template-columns: 1fr; gap: 24px; } .transport-interior { padding-block: 55px; } }
+
+.coach-overview { padding-top: 90px; }
+.coach-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; }
+@media (max-width: 720px) { .coach-overview { padding-top: 60px; } .coach-photo-grid { grid-template-columns: 1fr; } }
+
+.single-photo-grid { grid-template-columns: 1fr; max-width: 1000px; }
+
+.transport-back { padding-block: 30px; font-size: 14px; }
+.transport-story h1 { font-size: clamp(2.5rem, 4vw, 4rem); }

@@ -1,21 +1,27 @@
-<a class="skip-link" href="#main">Перейти до вмісту</a>
+<a class="skip-link" href="#main">{{ 'text.skip_to_content' | translate }}</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" routerLink="/" aria-label="Відкрий Трансильванію — головна" (click)="menuOpen.set(false)">
+    <a class="brand" routerLink="/" [attr.aria-label]="'text.discover_transylvania_home' | translate" (click)="menuOpen.set(false)">
       <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 37 18 15l8 13 6-9 11 18H5Z" stroke="currentColor" stroke-width="1.5"/><path d="m13 24 5 3 5-3M31 11v-5m-3 2h6" stroke="currentColor" stroke-width="1.5"/></svg>
-      <span>Відкрий<span class="brand-bottom">Трансильванію</span></span>
+      <span>{{ 'text.discover' | translate }}<span class="brand-bottom">{{ 'text.transylvania' | translate }}</span></span>
     </a>
-    <button class="menu-toggle" type="button" [attr.aria-expanded]="menuOpen()" aria-controls="main-nav" (click)="menuOpen.set(!menuOpen())">{{ menuOpen() ? 'Закрити ✕' : 'Меню ☰' }}</button>
-    <nav id="main-nav" aria-label="Головна навігація" [class.is-open]="menuOpen()">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">Головна</a>
-      <a routerLink="/tours" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">Наші тури</a>
-      <a routerLink="/guides" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">Наші екскурсоводи</a>
-      <a routerLink="/gallery" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">Галерея</a>
+    <button class="menu-toggle" type="button" [attr.aria-expanded]="menuOpen()" aria-controls="main-nav" (click)="menuOpen.set(!menuOpen())">{{ (menuOpen() ? i18n.t('text.close') : i18n.t('text.menu')) | translate }}</button>
+    <nav id="main-nav" [attr.aria-label]="'text.main_navigation' | translate" [class.is-open]="menuOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'text.home' | translate }}</a>
+      <a routerLink="/tours" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'text.our_tours' | translate }}</a>
+      <a routerLink="/guides" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'text.our_guides' | translate }}</a>
+      <a routerLink="/transport" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'text.our_transport' | translate }}</a>
+      <a routerLink="/gallery" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'text.gallery' | translate }}</a>
     </nav>
+    <div class="language-switcher" role="group" [attr.aria-label]="'language.label' | translate">
+      <button type="button" lang="uk" [class.selected]="i18n.language() === 'ua'" [attr.aria-pressed]="i18n.language() === 'ua'" [attr.aria-label]="'language.ukrainian' | translate" (click)="i18n.setLanguage('ua')">UA</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" lang="en" [class.selected]="i18n.language() === 'en'" [attr.aria-pressed]="i18n.language() === 'en'" [attr.aria-label]="'language.english' | translate" (click)="i18n.setLanguage('en')">EN</button>
+    </div>
   </div>
 </header>
 <main id="main" tabindex="-1"><router-outlet /></main>
 <footer class="site-footer">
-  <div class="container footer-top"><a class="footer-brand" routerLink="/">Відкрий Трансильванію<span>Подорож починається з цікавості.</span></a><a routerLink="/gallery">Галерея ↗</a></div>
-  <div class="container footer-bottom"><span>© 2026 · Відкрий Трансильванію</span><span>З України — назустріч новим враженням</span></div>
+  <div class="container footer-top"><a class="footer-brand" routerLink="/">{{ 'text.discover_transylvania' | translate }}<span>{{ 'text.every_journey_begins_with_curiosity' | translate }}</span></a><a routerLink="/gallery">{{ 'text.gallery_ab51ab' | translate }}</a></div>
+  <div class="container footer-bottom"><span>{{ 'text.2026_discover_transylvania' | translate }}</span><span>{{ 'text.from_ukraine_to_new_experiences' | translate }}</span></div>
 </footer>

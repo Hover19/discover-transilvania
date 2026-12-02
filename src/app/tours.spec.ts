@@ -5,6 +5,7 @@ import { BOOKING_TRANSPORT, BookingRequest } from './booking';
 import { BookingDialog } from './booking-dialog';
 import { routes } from './app.routes';
 import { tours } from './tours';
+import { TranslateService } from './i18n/translate.service';
 
 describe('Tour catalogue', () => {
   it('opens each unique tour and binds both order buttons to its booking form', async () => {
@@ -14,10 +15,10 @@ describe('Tour catalogue', () => {
     for (const tour of tours) {
       await harness.navigateByUrl(`/tours/${tour.slug}`);
       const page = harness.routeNativeElement!;
-      expect(page.querySelector('h1')?.textContent).toBe(tour.title);
+      expect(page.querySelector('h1')?.textContent).toBe(TestBed.inject(TranslateService).t(tour.title));
       expect(page.querySelectorAll('.tour-heading button, .tour-final button').length).toBe(2);
       expect(page.querySelector('.booking-id')?.textContent).toContain(tour.id);
-      expect(page.querySelector('#booking-tour')?.textContent).toContain(tour.title);
+      expect(page.querySelector('#booking-tour')?.textContent).toContain(TestBed.inject(TranslateService).t(tour.title));
     }
     await harness.navigateByUrl('/tours/nonexistent-tour');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Сторінку не знайдено');
@@ -67,7 +68,7 @@ describe('Tour booking', () => {
     expect(component.status()).toBe('idle');
     await component.submit(); // repeated click must not create a duplicate request
     expect(requests.length).toBe(1);
-    expect(requests[0]).toEqual({ tourId: 'DT-006', tourSlug: tours[5].slug, tourTitle: tours[5].title, name: 'Олена', phone: '+380671234567', travelers: 3 });
+    expect(requests[0]).toEqual({ tourId: 'DT-006', tourSlug: tours[5].slug, tourTitle: TestBed.inject(TranslateService).t(tours[5].title, {}, 'ua'), name: 'Олена', phone: '+380671234567', travelers: 3 });
     accept!();
     await pending;
     expect(component.status()).toBe('sent');
