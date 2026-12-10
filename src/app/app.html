@@ -11,6 +11,7 @@
       <a routerLink="/guides" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'text.our_guides' | translate }}</a>
       <a routerLink="/transport" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'text.our_transport' | translate }}</a>
       <a routerLink="/gallery" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'text.gallery' | translate }}</a>
+      <a routerLink="/contacts" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">{{ 'contacts.nav' | translate }}</a>
     </nav>
     <div class="language-switcher" role="group" [attr.aria-label]="'language.label' | translate">
       <button type="button" lang="uk" [class.selected]="i18n.language() === 'ua'" [attr.aria-pressed]="i18n.language() === 'ua'" [attr.aria-label]="'language.ukrainian' | translate" (click)="i18n.setLanguage('ua')">UA</button>
@@ -21,6 +22,6 @@
 </header>
 <main id="main" tabindex="-1"><router-outlet /></main>
 <footer class="site-footer">
-  <div class="container footer-top"><a class="footer-brand" routerLink="/">{{ 'text.discover_transylvania' | translate }}<span>{{ 'text.every_journey_begins_with_curiosity' | translate }}</span></a><a routerLink="/gallery">{{ 'text.gallery_ab51ab' | translate }}</a></div>
+  <div class="container footer-top"><a class="footer-brand" routerLink="/">{{ 'text.discover_transylvania' | translate }}<span>{{ 'text.every_journey_begins_with_curiosity' | translate }}</span></a><a routerLink="/contacts">{{ 'contacts.nav' | translate }}</a><a routerLink="/gallery">{{ 'text.gallery_ab51ab' | translate }}</a></div>
   <div class="container footer-bottom"><span>{{ 'text.2026_discover_transylvania' | translate }}</span><span>{{ 'text.from_ukraine_to_new_experiences' | translate }}</span></div>
 </footer>

@@ -11,5 +11,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'transport', renderMode: RenderMode.Prerender },
   ...transportGroups.map<ServerRoute>(transport => ({ path: `transport/${transport.slug}`, renderMode: RenderMode.Prerender })),
   { path: 'gallery', renderMode: RenderMode.Prerender },
+  { path: 'contacts', renderMode: RenderMode.Prerender },
   { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];
