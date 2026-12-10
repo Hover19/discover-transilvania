@@ -1,0 +1,4 @@
+.brand-logo { display: block; width: 270px; height: auto; }
+.header-inner { min-height: 106px; }
+@media (max-width: 720px) { .brand-logo { width: 205px; } .header-inner { min-height: 88px; } }
+@media (max-width: 380px) { .brand-logo { width: 175px; } }

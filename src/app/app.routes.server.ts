@@ -1,11 +1,11 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { tours } from './tours';
+import { publishedTours } from './tours';
 import { guides } from './guides-data';
 import { transportGroups } from './transport-data';
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
   { path: 'tours', renderMode: RenderMode.Prerender },
-  ...tours.map<ServerRoute>(tour => ({ path: `tours/${tour.slug}`, renderMode: RenderMode.Prerender })),
+  ...publishedTours.map<ServerRoute>(tour => ({ path: `tours/${tour.slug}`, renderMode: RenderMode.Prerender })),
   { path: 'guides', renderMode: RenderMode.Prerender },
   ...guides.map<ServerRoute>(guide => ({ path: `guides/${guide.slug}`, renderMode: RenderMode.Prerender })),
   { path: 'transport', renderMode: RenderMode.Prerender },

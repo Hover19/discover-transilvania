@@ -1,13 +1,15 @@
 export interface TourEntry { time: string; title: string; description: string; }
-export interface Tour { id: string; slug: string; title: string; category: string; duration: string; dates: string; image: string; alt: string; summary: string; intro: string; facts: string[][]; highlights: string[]; days: { title: string; entries: TourEntry[] }[]; included: string[]; notes: string[]; }
+export interface Tour { id: string; hidden?: boolean; excluded: string[]; priceFrom?: number; priceNote?: string; slug: string; title: string; category: string; duration: string; dates: string; image: string; alt: string; summary: string; intro: string; facts: string[][]; highlights: string[]; days: { title: string; entries: TourEntry[] }[]; included: string[]; notes: string[]; }
 export const TOUR_PRICE = "text.price_to_be_added";
 export const tours: Tour[] = [
   {
     "id": "DT-001",
+    "priceFrom": 250,
+    "priceNote": "pricing.groupSize",
     "slug": "zamky-transylvanii-therme",
     "title": "text.transylvania_s_castles_and_therme_bucharest",
     "category": "text.castles_and_spa",
-    "duration": "text.2_days_travel_1_night",
+    "duration": "programmes.duration2",
     "dates": "text.departure_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-07-full.webp",
     "alt": "text.palace_with_towers_beneath_a_cloudy_sky",
@@ -125,77 +127,104 @@ export const tours: Tour[] = [
         ]
       }
     ],
-    "included": [],
+    "included": [
+      "programmes.transfer",
+      "programmes.insurance",
+      "programmes.hotel1",
+      "programmes.breakfast1",
+      "programmes.brasovTour",
+      "programmes.leader"
+    ],
     "notes": [
-      "text.all_times_are_approximate_the_itinerary_and",
-      "text.please_confirm_what_the_price_includes_meals"
+      "text.all_times_are_approximate_the_itinerary_and"
+    ],
+    "excluded": [
+      "programmes.castleSpaTickets"
     ]
   },
   {
     "id": "DT-002",
-    "slug": "mistychna-transylvaniia-vip",
+    "slug": "mistychna-transylvaniia",
     "title": "text.mystical_transylvania",
-    "category": "text.bespoke_vip_tour",
-    "duration": "text.tailored_duration",
-    "dates": "text.dates_by_arrangement",
+    "category": "programmes.mysticalCategory",
+    "duration": "programmes.duration3",
+    "dates": "text.departure_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-24-full.webp",
     "alt": "text.traveller_beside_castle_walls_and_a_tower_af3ba1",
-    "summary": "text.your_group_your_pace_and_a_personalised",
-    "intro": "text.a_bespoke_journey_for_a_small_circle",
+    "summary": "programmes.mysticalSummary",
+    "intro": "programmes.mysticalIntro",
     "facts": [
       [
-        "text.tour_creator",
-        "text.alina_donchevska"
+        "text.accommodation",
+        "programmes.hotel2"
       ],
       [
         "text.format",
-        "text.private_group"
-      ],
-      [
-        "text.route",
-        "text.tailored_to_your_preferences"
+        "text.group_tour"
       ]
     ],
     "highlights": [
-      "text.for_friends_and_small_groups",
-      "text.for_women_s_clubs_and_communities",
-      "text.for_teams_and_like_minded_travellers",
-      "text.a_personalised_pace_atmosphere_and_itinerary"
+      "text.bran_castle_and_free_time",
+      "text.cantacuzino_and_pele_castles",
+      "programmes.brasovTour"
     ],
     "days": [
       {
-        "title": "text.how_we_create_your_journey",
+        "title": "programmes.mysticalCastles",
         "entries": [
           {
-            "time": "01",
-            "title": "text.getting_to_know_your_group",
-            "description": "text.we_discuss_your_interests_preferences_group_size"
+            "time": "",
+            "title": "text.bran_castle",
+            "description": "programmes.branDescription"
           },
           {
-            "time": "02",
-            "title": "text.a_bespoke_itinerary",
-            "description": "text.we_design_an_itinerary_combining_the_places"
+            "time": "",
+            "title": "text.cantacuzino_castle",
+            "description": "programmes.cantacuzinoDescription"
           },
           {
-            "time": "03",
-            "title": "text.agreeing_the_details",
-            "description": "text.we_confirm_the_duration_transport_accommodation_and"
+            "time": "",
+            "title": "text.pele_castle",
+            "description": "programmes.pelesDescription"
+          }
+        ]
+      },
+      {
+        "title": "programmes.brasovWalk",
+        "entries": [
+          {
+            "time": "",
+            "title": "programmes.brasovTour",
+            "description": "programmes.brasovDescription"
           }
         ]
       }
     ],
-    "included": [],
+    "included": [
+      "programmes.transfer",
+      "programmes.insurance",
+      "programmes.hotel2",
+      "programmes.breakfast2",
+      "programmes.brasovTour",
+      "programmes.leader",
+      "programmes.castleGrounds"
+    ],
     "notes": [
-      "text.this_is_a_tailored_programme_the_daily",
-      "text.the_price_available_dates_and_included_services"
-    ]
+      "programmes.schedule"
+    ],
+    "excluded": [
+      "programmes.castleTickets"
+    ],
+    "priceFrom": 350,
+    "priceNote": "pricing.groupSize"
   },
   {
     "id": "DT-003",
+    "priceFrom": 250,
     "slug": "rizdvo-v-brashovi",
     "title": "text.winter_transylvania_christmas_in_bra_ov",
     "category": "text.christmas_getaway",
-    "duration": "text.duration_to_be_confirmed",
+    "duration": "programmes.duration2",
     "dates": "text.winter_dates_to_be_confirmed",
     "image": "/images/brasov.webp",
     "alt": "text.panorama_of_bra_ov",
@@ -213,6 +242,10 @@ export const tours: Tour[] = [
       [
         "text.season",
         "text.winter"
+      ],
+      [
+        "text.accommodation",
+        "programmes.hotel1"
       ]
     ],
     "highlights": [
@@ -244,32 +277,41 @@ export const tours: Tour[] = [
         ]
       }
     ],
-    "included": [],
+    "included": [
+      "programmes.transfer",
+      "programmes.insurance",
+      "programmes.hotel1",
+      "programmes.breakfast1",
+      "programmes.brasovTour",
+      "programmes.leader"
+    ],
     "notes": [
-      "text.exact_dates_duration_daily_itinerary_transport_and",
+      "programmes.schedule",
       "text.market_visits_depend_on_the_official_opening",
       "text.this_photo_shows_bra_ov_winter_photos"
-    ]
+    ],
+    "excluded": []
   },
   {
     "id": "DT-004",
+    "priceFrom": 350,
     "slug": "novorichni-sviata-3-v-1",
     "title": "text.fairytale_transylvania_three_in_one_festive_getaway",
     "category": "text.markets_castles_mountains",
-    "duration": "text.duration_to_be_confirmed",
+    "duration": "programmes.duration3",
     "dates": "text.festive_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-22-full.webp",
     "alt": "text.traveller_on_a_terrace_overlooking_the_mountains",
     "summary": "text.three_experiences_in_one_journey_european_christmas",
-    "intro": "text.a_festive_journey_with_alina_donchevska_bringing",
+    "intro": "programmes.festiveIntro",
     "facts": [
       [
         "text.tour_creator",
         "text.alina_donchevska"
       ],
       [
-        "text.format",
-        "text.festive_getaway"
+        "text.accommodation",
+        "programmes.hotel2"
       ],
       [
         "text.three_experiences",
@@ -277,51 +319,64 @@ export const tours: Tour[] = [
       ]
     ],
     "highlights": [
-      "text.european_christmas_markets",
-      "text.transylvania_s_castles_and_historic_architecture",
-      "text.a_ski_resort_and_scenic_viewpoints",
-      "text.carpathian_panoramas_and_a_festive_atmosphere"
+      "programmes.festiveCastles",
+      "programmes.festiveBrasov",
+      "programmes.winterAttractions"
     ],
     "days": [
       {
         "title": "text.three_parts_of_your_journey",
         "entries": [
           {
-            "time": "01",
-            "title": "text.christmas_markets",
-            "description": "text.festive_lights_local_treats_and_walks"
-          },
-          {
-            "time": "02",
+            "time": "",
             "title": "text.castles",
-            "description": "text.discover_the_region_s_history_and_architecture"
+            "description": "programmes.festiveCastleVisits"
           },
           {
-            "time": "03",
-            "title": "text.mountains",
-            "description": "text.a_ski_resort_viewpoints_and_mountain_panoramas"
+            "time": "",
+            "title": "text.christmas_markets",
+            "description": "programmes.festiveTown"
+          },
+          {
+            "time": "",
+            "title": "text.winter_activities",
+            "description": "programmes.festiveActivities"
           }
         ]
       }
     ],
-    "included": [],
+    "included": [
+      "programmes.transfer",
+      "programmes.insurance",
+      "programmes.hotel2",
+      "programmes.breakfast2",
+      "programmes.brasovTour",
+      "programmes.leader",
+      "programmes.castleGrounds",
+      "programmes.winterVisits"
+    ],
     "notes": [
-      "text.the_specific_towns_castles_resort_dates_and",
-      "text.markets_lifts_and_winter_activities_depend_on",
+      "programmes.schedule",
+      "programmes.winterConditions",
+      "programmes.winterParticipation",
       "text.this_photo_illustrates_the_mountain_scenery_it"
+    ],
+    "excluded": [
+      "programmes.castleTickets"
     ]
   },
   {
     "id": "DT-005",
+    "priceFrom": 350,
     "slug": "spa-weekend-rumuniia",
     "title": "text.romania_spa_getaway",
     "category": "text.therme_bucharest_and_castles",
-    "duration": "text.5_days_including_travel",
+    "duration": "programmes.duration3",
     "dates": "text.departure_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-10-full.webp",
     "alt": "text.historic_fa_ade_with_wooden_galleries",
     "summary": "text.bucharest_thermal_relaxation_pele_cantacuzino_bran_and",
-    "intro": "text.combine_relaxation_at_therme_bucharest_with_visits",
+    "intro": "programmes.spaIntro",
     "facts": [
       [
         "text.return",
@@ -329,7 +384,7 @@ export const tours: Tour[] = [
       ],
       [
         "text.accommodation",
-        "text.hotels_along_the_itinerary"
+        "programmes.hotel2"
       ],
       [
         "text.format",
@@ -344,7 +399,7 @@ export const tours: Tour[] = [
     ],
     "days": [
       {
-        "title": "text.day_1_journey_to_romania",
+        "title": "programmes.spaOutward",
         "entries": [
           {
             "time": "20:00",
@@ -354,7 +409,7 @@ export const tours: Tour[] = [
         ]
       },
       {
-        "title": "text.day_2_bucharest_and_therme_bucharest",
+        "title": "programmes.spaDay1",
         "entries": [
           {
             "time": "10:00",
@@ -379,7 +434,7 @@ export const tours: Tour[] = [
         ]
       },
       {
-        "title": "text.day_3_pele_and_cantacuzino",
+        "title": "programmes.spaDay2",
         "entries": [
           {
             "time": "08:30",
@@ -409,7 +464,7 @@ export const tours: Tour[] = [
         ]
       },
       {
-        "title": "text.day_4_bran_and_bra_ov",
+        "title": "programmes.spaDay3",
         "entries": [
           {
             "time": "08:30",
@@ -439,7 +494,7 @@ export const tours: Tour[] = [
         ]
       },
       {
-        "title": "text.day_5_return_home",
+        "title": "programmes.spaReturn",
         "entries": [
           {
             "time": "06:00",
@@ -449,80 +504,112 @@ export const tours: Tour[] = [
         ]
       }
     ],
-    "included": [],
+    "included": [
+      "programmes.transfer",
+      "programmes.insurance",
+      "programmes.hotel2",
+      "programmes.breakfast2",
+      "programmes.brasovTour",
+      "programmes.leader",
+      "text.guided_sightseeing_tour_of_bucharest"
+    ],
     "notes": [
-      "text.all_times_are_approximate_the_itinerary_and",
-      "text.hotel_names_included_services_admission_fees_and"
+      "text.all_times_are_approximate_the_itinerary_and"
+    ],
+    "excluded": [
+      "programmes.castleSpaTickets"
     ]
   },
   {
     "id": "DT-006",
+    "priceFrom": 250,
+    "priceNote": "pricing.groupSize",
     "slug": "transylvaniia-na-smak",
     "title": "text.a_taste_of_transylvania",
     "category": "text.signature_food_tour",
-    "duration": "text.2_days_4_stops",
+    "duration": "programmes.duration2",
     "dates": "text.departure_dates_to_be_confirmed",
     "image": "/images/gallery/optimized/photo-26-full.webp",
     "alt": "text.traveller_on_a_castle_gallery",
-    "summary": "text.coffee_ciorb_papana_i_local_cheeses_and",
-    "intro": "text.alina_donchevska_s_original_itinerary_brings_together",
+    "summary": "programmes.foodSummary",
+    "intro": "programmes.foodIntro",
     "facts": [
       [
         "text.tour_creator",
         "text.alina_donchevska"
       ],
       [
-        "text.format",
-        "text.culinary_journey"
+        "text.accommodation",
+        "programmes.hotel1"
       ],
       [
         "text.route",
-        "text.bran_bra_ov_cheese_producer_sinaia"
+        "programmes.foodRoute"
       ]
     ],
     "highlights": [
-      "text.turkish_style_coffee_near_bran",
-      "text.romanian_ciorb_and_papana_i_in_bra",
-      "text.an_introduction_to_local_cheesemaking",
-      "text.pele_castle_and_grilled_mici"
+      "text.bran_castle",
+      "programmes.cantacuzinoPark",
+      "text.pele_castle",
+      "programmes.brasovTour",
+      "programmes.foodGuide"
     ],
     "days": [
       {
-        "title": "text.day_1_bran_and_bra_ov",
+        "title": "programmes.foodPlaces",
         "entries": [
           {
-            "time": "text.stop_1",
-            "title": "text.bran_castle_coffee_with_a_story",
-            "description": "text.explore_the_castle_then_taste_turkish_style"
+            "time": "",
+            "title": "text.bran_castle",
+            "description": "programmes.foodBran"
           },
           {
-            "time": "text.stop_2",
-            "title": "text.bra_ov_ciorb_and_papana_i",
-            "description": "text.traditional_sour_soup_and_a_cottage_cheese"
+            "time": "",
+            "title": "text.cantacuzino_castle",
+            "description": "programmes.foodCantacuzino"
+          },
+          {
+            "time": "",
+            "title": "text.pele_castle",
+            "description": "programmes.foodPeles"
+          },
+          {
+            "time": "",
+            "title": "text.bra_ov",
+            "description": "programmes.foodBrasov"
           }
         ]
       },
       {
-        "title": "text.day_2_cheesemaking_and_royal_pele",
+        "title": "programmes.foodTraditions",
         "entries": [
           {
-            "time": "text.stop_3",
-            "title": "text.cheese_producer_local_traditions",
-            "description": "text.meet_the_producer_learn_about_cheesemaking_and"
-          },
-          {
-            "time": "text.stop_4",
-            "title": "text.sinaia_and_pele_castle",
-            "description": "text.explore_the_architecture_and_history_of_the"
+            "time": "",
+            "title": "programmes.foodGuide",
+            "description": "programmes.foodStories"
           }
         ]
       }
     ],
-    "included": [],
+    "included": [
+      "programmes.transfer",
+      "programmes.insurance",
+      "programmes.hotel1",
+      "programmes.breakfast1",
+      "programmes.brasovTour",
+      "programmes.leader",
+      "programmes.foodBranIncluded",
+      "programmes.foodCantacuzinoIncluded",
+      "programmes.foodPelesIncluded",
+      "programmes.foodGuide"
+    ],
     "notes": [
-      "text.visits_and_tastings_must_be_arranged_with",
-      "text.travel_time_departure_point_accommodation_included_services",
+      "programmes.schedule",
       "text.please_tell_the_organiser_about_food_allergies"
+    ],
+    "excluded": [
+      "programmes.castleTickets",
+      "programmes.foodExtras"
     ]
   },
   {
@@ -615,6 +702,10 @@ export const tours: Tour[] = [
       "text.minimum_age_supervision_accommodation_transfer_arrangements_and",
       "text.markets_the_cable_car_and_winter_activities",
       "text.this_photo_shows_bra_ov_winter_photos"
-    ]
+    ],
+    "excluded": [],
+    "hidden": true
   }
 ];
+
+export const publishedTours = tours.filter(tour => !tour.hidden);

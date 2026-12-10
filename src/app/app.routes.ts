@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home';
-import { tours } from './tours';
+import { publishedTours } from './tours';
 import { guides } from './guides-data';
 import { transportGroups } from './transport-data';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', component: Home, title: "text.tours_to_transylvania_from_ukraine_discover_transylvania", data: { description: "text.discover_transylvania_bran_castle_bra_ov_and" } },
   { path: 'tours', loadComponent: () => import('./pages/tours').then(m => m.Tours), title: "text.our_tours_discover_transylvania", data: { description: "text.tours_to_romania_transylvania_s_castles_spa" } },
-  ...tours.map(tour => ({ path: `tours/${tour.slug}`, loadComponent: () => import('./pages/tour-detail').then(m => m.TourDetail), title: `${tour.title} | text.discover_transylvania`, data: { tour, description: tour.summary } })),
+  ...publishedTours.map(tour => ({ path: `tours/${tour.slug}`, loadComponent: () => import('./pages/tour-detail').then(m => m.TourDetail), title: `${tour.title} | text.discover_transylvania`, data: { tour, description: tour.summary } })),
   { path: 'guides', loadComponent: () => import('./pages/guides').then(m => m.Guides), title: "text.our_guides_and_historical_expert_discover_transylvania", data: { description: "text.meet_our_team_guides_alina_donchevska_and" } },
   ...guides.map(guide => ({ path: `guides/${guide.slug}`, loadComponent: () => import('./pages/guide-detail').then(m => m.GuideDetail), title: `${guide.name} | text.discover_transylvania`, data: { guide, description: `${guide.name} — ${guide.role}. ${guide.summary}` } })),
   { path: 'transport', loadComponent: () => import('./pages/transport').then(m => m.Transport), title: "text.our_transport_discover_transylvania", data: { description: "text.explore_our_transport_in_photos_minibuses_passenger" } },

@@ -2,8 +2,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" routerLink="/" [attr.aria-label]="'text.discover_transylvania_home' | translate" (click)="menuOpen.set(false)">
-      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 37 18 15l8 13 6-9 11 18H5Z" stroke="currentColor" stroke-width="1.5"/><path d="m13 24 5 3 5-3M31 11v-5m-3 2h6" stroke="currentColor" stroke-width="1.5"/></svg>
-      <span>{{ 'text.discover' | translate }}<span class="brand-bottom">{{ 'text.transylvania' | translate }}</span></span>
+      <img class="brand-logo" src="/images/brand/discover-transylvania-logo.svg" alt="Discover Transylvania" width="1400" height="440" fetchpriority="high">
     </a>
     <button class="menu-toggle" type="button" [attr.aria-expanded]="menuOpen()" aria-controls="main-nav" (click)="menuOpen.set(!menuOpen())">{{ (menuOpen() ? i18n.t('text.close') : i18n.t('text.menu')) | translate }}</button>
     <nav id="main-nav" [attr.aria-label]="'text.main_navigation' | translate" [class.is-open]="menuOpen()">
